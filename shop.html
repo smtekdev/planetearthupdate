@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Planet Shopping Cards</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    min-height: 100vh;
+
+    background: #2185e8;
+
+    font-family: 'Inter', sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   NAV
+========================================================= */
+
+nav {
+    display: flex;
+
+    align-items: center;
+
+    height: 64px;
+
+    padding: 0 48px;
+
+    background: #157ef7;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.nav-logo {
+    display: flex;
+
+    align-items: center;
+
+    text-decoration: none;
+}
+
+
+.nav-logo-icon {
+    width: 80px;
+
+    height: 80px;
+
+    margin-top: 50px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 12px solid #ffffff;
+}
+
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+
+.shopping-section {
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding: 100px 40px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+
+   FIRST CARD = WIDER
+   SECOND CARD = SMALLER
+   THIRD CARD = SMALLER
+========================================================= */
+
+.shopping-container {
+    width: 100%;
+
+    max-width: 1450px;
+
+    display: grid;
+
+    /*
+       First  = 1.45fr
+       Middle = 1fr
+       Last   = 0.85fr
+    */
+
+    grid-template-columns: 1.45fr 1fr 0.85fr;
+
+    border: 3px solid #ffffff;
+
+    border-radius: 55px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   SHOPPING CARD
+========================================================= */
+
+.shopping-card {
+    position: relative;
+
+    min-height: 500px;
+
+    padding: 55px 40px;
+
+    background: #2185e8;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   FIRST CARD
+========================================================= */
+
+.shopping-card:first-child {
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   SECOND + THIRD CARD
+========================================================= */
+
+.shopping-card:nth-child(2),
+.shopping-card:nth-child(3) {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   CARD SEPARATOR
+========================================================= */
+
+.shopping-card + .shopping-card {
+    border-left: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================================
+   CARD TITLE
+========================================================= */
+
+.card-title {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding-bottom: 20px;
+
+    color: #ffffff;
+
+    font-size: 22px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700 !important;
+
+    text-decoration: none;
+}
+
+
+.card-title img {
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    background: #ffffff;
+
+    border: 6px solid #ffffff;
+}
+
+
+.card-title span {
+    flex: 1;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   SHOPPING LIST
+========================================================= */
+
+.shopping-list {
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+
+.shopping-list li {
+    margin-bottom: 9px;
+
+    color: #aaff00;
+
+    font-size: 25px;
+
+    line-height: 1.25;
+}
+
+
+/* =========================================================
+   SHOPPING ITEM
+========================================================= */
+
+.shopping-item {
+    color: #aaff00;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+
+.shopping-item:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   ADS
+========================================================= */
+
+.ad-price {
+    margin-top: 28px;
+
+    color: #aaff00;
+
+    font-size: 25px;
+
+    line-height: 1.35;
+}
+
+
+.ad-person {
+    margin-top: 20px;
+
+    color: #aaff00;
+
+    font-size: 23px;
+
+    line-height: 1.4;
+}
+
+
+.green-dollar {
+    color: #ffffff;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   CARD DECORATION
+========================================================= */
+
+.card-decoration {
+    position: absolute;
+
+    width: 120px;
+
+    height: 120px;
+
+    right: -45px;
+
+    bottom: -45px;
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+.card-decoration::after {
+    content: "";
+
+    position: absolute;
+
+    width: 80px;
+
+    height: 80px;
+
+    right: 18px;
+
+    bottom: 18px;
+
+    border: 2px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   BOOKS POPUP
+
+   IMPORTANT:
+   Popup is INSIDE FIRST CARD.
+   It will NOT go over Card 2 or Card 3.
+========================================================= */
+
+.books-side-box {
+
+    position: absolute;
+
+    top: 97px;
+
+    left: 224px;
+
+    right: 43px;
+
+    bottom: 177px;
+
+    width: auto;
+
+    padding: 25px;
+
+    background: #2185e8;
+
+    border: 2px solid #ffffff;
+
+    border-radius: 28px;
+
+    z-index: 20;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: scale(0.96);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.25);
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: rgba(255,255,255,0.6) transparent;
+}
+
+
+/* =========================================================
+   POPUP OPEN
+========================================================= */
+
+.books-side-box.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: scale(1);
+}
+
+
+/* =========================================================
+   POPUP SCROLLBAR
+========================================================= */
+
+.books-side-box::-webkit-scrollbar {
+    width: 5px;
+}
+
+
+.books-side-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+.books-side-box::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.6);
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   BOOKS HEADER
+========================================================= */
+
+.books-header {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.books-header h2 {
+
+    color: #ffffff;
+
+    font-size: 27px;
+
+    line-height: 1.1;
+
+    margin-bottom: 5px;
+}
+
+
+.books-header p {
+
+    color: #aaff00;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.books-close {
+
+    width: 36px;
+
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 2px solid #ffffff;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.books-close:hover {
+
+    background: #ffffff;
+
+    color: #2185e8;
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   PEOPLE LIST
+
+   2 AVATARS / PERSON CARDS PER ROW
+========================================================= */
+
+.people-list {
+
+    display: grid;
+
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   PERSON CARD
+========================================================= */
+
+.person-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 9px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    border-radius: 15px;
+
+    transition: 0.2s ease;
+}
+
+
+.person-card:hover {
+
+    background: rgba(255, 255, 255, 0.16);
+
+    border-color: #ffffff;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   PERSON AVATAR
+========================================================= */
+
+.person-avatar {
+
+    position: relative;
+
+    flex-shrink: 0;
+}
+
+
+.person-avatar img {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: block;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid #ffffff;
+}
+
+
+/* =========================================================
+   ONLINE DOT
+========================================================= */
+
+.online-dot {
+
+    position: absolute;
+
+    right: -1px;
+
+    bottom: -1px;
+
+    width: 12px;
+
+    height: 12px;
+
+    background: #aaff00;
+
+    border: 2px solid #2185e8;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   PERSON INFO
+========================================================= */
+
+.person-info {
+
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+
+.person-info h3 {
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    line-height: 1.2;
+
+    margin-bottom: 4px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.person-info span {
+
+    color: #aaff00;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .shopping-section {
+
+        padding: 60px 25px;
+
+    }
+
+
+    .shopping-container {
+
+        grid-template-columns:
+            1.25fr
+            1fr
+            0.9fr;
+
+    }
+
+
+    .shopping-card {
+
+        padding: 45px 28px;
+
+    }
+
+
+    .shopping-list li {
+
+        font-size: 22px;
+
+    }
+
+
+    .books-side-box {
+
+        left: 18px;
+
+        right: 18px;
+
+        top: 18px;
+
+        bottom: 18px;
+
+        padding: 20px;
+
+    }
+
+
+    .people-list {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .shopping-container {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+
+    .shopping-card:first-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+
+    .shopping-card:nth-child(2),
+    .shopping-card:nth-child(3) {
+
+        min-height: 400px;
+
+    }
+
+
+    .shopping-card:nth-child(3) {
+
+        border-left:
+            2px solid
+            rgba(255,255,255,0.45);
+
+        border-top: none;
+
+    }
+
+
+    .books-side-box {
+
+        left: 25px;
+
+        right: 25px;
+
+    }
+
+
+    .people-list {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    nav {
+
+        padding: 0 20px;
+
+    }
+
+
+    .nav-logo-icon {
+
+        width: 65px;
+
+        height: 65px;
+
+        margin-top: 35px;
+
+        border-width: 8px;
+
+    }
+
+
+    .shopping-section {
+
+        padding: 35px 15px;
+
+        align-items: flex-start;
+
+    }
+
+
+    .shopping-container {
+
+        grid-template-columns: 1fr;
+
+        border-radius: 35px;
+
+    }
+
+
+    .shopping-card {
+
+        min-height: auto;
+
+        padding: 40px 30px;
+
+    }
+
+
+    .shopping-card:first-child {
+
+        grid-column: auto;
+
+    }
+
+
+    .shopping-card + .shopping-card {
+
+        border-left: none;
+
+        border-top:
+            2px solid
+            rgba(255,255,255,0.45);
+
+    }
+
+
+    .shopping-card:nth-child(3) {
+
+        border-left: none;
+
+    }
+
+
+    .card-title {
+
+        font-size: 27px;
+
+    }
+
+
+    .shopping-list li {
+
+        font-size: 22px;
+
+    }
+
+
+    .ad-price {
+
+        font-size: 22px;
+
+    }
+
+
+    .ad-person {
+
+        font-size: 20px;
+
+    }
+
+
+    /* =====================================================
+       MOBILE POPUP
+    ===================================================== */
+
+    .books-side-box {
+
+        top: 20px;
+
+        left: 15px;
+
+        right: 15px;
+
+        bottom: 20px;
+
+        padding: 20px;
+
+        border-radius: 24px;
+
+    }
+
+
+    .books-header h2 {
+
+        font-size: 24px;
+
+    }
+
+
+    .people-list {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .person-avatar img {
+
+        width: 48px;
+
+        height: 48px;
+
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .shopping-card {
+
+        padding: 35px 22px;
+
+    }
+
+
+    .books-side-box {
+
+        left: 10px;
+
+        right: 10px;
+
+        top: 10px;
+
+        bottom: 10px;
+
+        padding: 17px;
+
+    }
+
+
+    .person-card {
+
+        padding: 9px;
+
+    }
+
+
+    .person-avatar img {
+
+        width: 44px;
+
+        height: 44px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAV
+========================================================= -->
+
+<nav>
+
+    <a href="#" class="nav-logo">
+
+        <img
+            class="nav-logo-icon"
+            src="classic-planet-earth-with-gradient-style 1.png"
+            alt="Planet Earth"
+        >
+
+    </a>
+
+</nav>
+
+
+
+<!-- =========================================================
+     SHOPPING SECTION
+========================================================= -->
+
+<section class="shopping-section">
+
+    <div class="shopping-container">
+
+
+        <!-- =================================================
+             CARD 1 - WIDER
+        ================================================== -->
+
+        <div class="shopping-card">
+
+
+            <a href="#" class="card-title">
+
+                Seller + Buy
+
+            </a>
+
+
+
+            <!-- SHOPPING ITEMS -->
+
+            <ul class="shopping-list">
+
+
+                <li>
+
+                    <a
+                        href="#"
+                        class="shopping-item"
+                        onclick="openBooks(event)"
+                    >
+                        Books
+                    </a>
+
+                </li>
+
+
+                <li>
+                    Hand Sanitizer
+                </li>
+
+
+                <li>
+                    Backpacks
+                </li>
+
+
+                <li>
+                    Sports Wear
+                </li>
+
+
+                <li>
+                    Fishing
+                </li>
+
+
+                <li>
+                    Basketball
+                </li>
+
+
+                <li>
+                    Accessories
+                </li>
+
+
+                <li>
+                    Golf
+                </li>
+
+
+                <li>
+                    Electronics
+                </li>
+
+
+            </ul>
+
+
+
+            <!-- ADS -->
+
+            <div class="ad-price">
+
+                Ads —
+
+                <span class="green-dollar">
+                    $12,000 - $30,000
+                </span>
+
+            </div>
+
+
+            <div class="ad-person">
+
+                <span class="green-dollar">
+                    $500
+                </span>
+
+                for Ads Per Person @ The Same Time
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BOOKS POPUP
+            ================================================== -->
+
+            <div
+                class="books-side-box"
+                id="booksSideBox"
+            >
+
+
+                <!-- HEADER -->
+
+                <div class="books-header">
+
+                    <div>
+
+                        <h2>
+                            Books
+                        </h2>
+
+                        <p>
+                            Buyers + Sellers
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="books-close"
+                        onclick="closeBooks()"
+                        aria-label="Close"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PEOPLE
+                ================================================== -->
+
+                <div class="people-list">
+
+
+                    <!-- PERSON 1 -->
+
+                    <div class="person-card">
+
+                        <div class="person-avatar">
+
+                            <img
+                                src="https://i.pravatar.cc/100?img=12"
+                                alt="John Walker"
+                            >
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+
+                        <div class="person-info">
+
+                            <h3>
+                                John Walker
+                            </h3>
+
+                            <span>
+                                Books Seller
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PERSON 2 -->
+
+                    <div class="person-card">
+
+                        <div class="person-avatar">
+
+                            <img
+                                src="https://i.pravatar.cc/100?img=32"
+                                alt="Sarah Smith"
+                            >
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+
+                        <div class="person-info">
+
+                            <h3>
+                                Sarah Smith
+                            </h3>
+
+                            <span>
+                                Books Buyer
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PERSON 3 -->
+
+                    <div class="person-card">
+
+                        <div class="person-avatar">
+
+                            <img
+                                src="https://i.pravatar.cc/100?img=45"
+                                alt="Michael Lee"
+                            >
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+
+                        <div class="person-info">
+
+                            <h3>
+                                Michael Lee
+                            </h3>
+
+                            <span>
+                                Books Seller
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PERSON 4 -->
+
+                    <!-- <div class="person-card">
+
+                        <div class="person-avatar">
+
+                            <img
+                                src="https://i.pravatar.cc/100?img=47"
+                                alt="Emily Davis"
+                            >
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+
+                        <div class="person-info">
+
+                            <h3>
+                                Emily Davis
+                            </h3>
+
+                            <span>
+                                Books Buyer
+                            </span>
+
+                        </div>
+
+                    </div> -->
+
+
+
+                    <!-- PERSON 5 -->
+
+                    <!-- <div class="person-card">
+
+                        <div class="person-avatar">
+
+                            <img
+                                src="https://i.pravatar.cc/100?img=56"
+                                alt="David Wilson"
+                            >
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+
+                        <div class="person-info">
+
+                            <h3>
+                                David Wilson
+                            </h3>
+
+                            <span>
+                                Books Seller
+                            </span>
+
+                        </div>
+
+                    </div> -->
+
+
+
+                    <!-- PERSON 6 -->
+
+                    <!-- <div class="person-card">
+
+                        <div class="person-avatar">
+
+                            <img
+                                src="https://i.pravatar.cc/100?img=5"
+                                alt="Jessica Brown"
+                            >
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+
+                        <div class="person-info">
+
+                            <h3>
+                                Jessica Brown
+                            </h3>
+
+                            <span>
+                                Books Buyer
+                            </span>
+
+                        </div>
+
+                    </div> -->
+
+
+                </div>
+
+            </div>
+
+
+            <!-- DECORATION -->
+
+            <div class="card-decoration"></div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             CARD 2 - NARROWER
+        ================================================== -->
+
+        <div class="shopping-card">
+
+
+            <a href="#" class="card-title">
+
+                <img
+                    src="classic-planet-earth-with-gradient-style 1.png"
+                    alt="Bought"
+                >
+
+                <span>
+                    Bought + Sold Items
+                </span>
+
+                <img
+                    src="classic-planet-earth-with-gradient-style 1.png"
+                    alt="Sold"
+                >
+
+            </a>
+
+
+            <ul class="shopping-list">
+
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+
+            </ul>
+
+
+            <div class="card-decoration"></div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CARD 3 - NARROWEST
+        ================================================== -->
+
+        <div class="shopping-card">
+
+
+            <a href="#" class="card-title">
+
+                Returned / Return
+
+            </a>
+
+
+            <ul class="shopping-list">
+
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+
+            </ul>
+
+
+            <div class="card-decoration"></div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+/* =========================================================
+   OPEN BOOKS
+========================================================= */
+
+function openBooks(event) {
+
+    event.preventDefault();
+
+    const booksBox =
+        document.getElementById("booksSideBox");
+
+    booksBox.classList.add("active");
+
+}
+
+
+/* =========================================================
+   CLOSE BOOKS
+========================================================= */
+
+function closeBooks() {
+
+    const booksBox =
+        document.getElementById("booksSideBox");
+
+    booksBox.classList.remove("active");
+
+}
+
+
+/* =========================================================
+   ESC KEY CLOSE
+========================================================= */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeBooks();
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

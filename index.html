@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlanetEarth – One Planet. Unlimited Opportunities.</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #157ef7;
+            --blue-dark: #1165c6;
+            --green: #39ff6e;
+            --white: #ffffff;
+            --text-light: #dbeafe;
+            --muted: rgba(255, 255, 255, 0.72);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--blue);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        nav {
+            width: 100%;
+            height: 70px;
+
+            padding: 0 48px;
+
+            display: grid;
+
+            /*
+                Left  = 1fr
+                Center = auto
+                Right = 1fr
+
+                Is se search bilkul center mein rahega.
+            */
+            grid-template-columns: 1fr auto 1fr;
+
+            align-items: center;
+
+            background: var(--blue);
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        /* =========================================================
+           NAV LOGO
+        ========================================================= */
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+
+            text-decoration: none;
+
+            width: fit-content;
+        }
+
+        .nav-logo-icon {
+            width: 74px;
+            height: 74px;
+
+            margin-top: 42px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            border: 9px solid #fff;
+
+            background: #fff;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.18);
+        }
+
+
+        /* =========================================================
+           CENTER SEARCH BAR
+        ========================================================= */
+
+        .nav-search {
+            width: 430px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+
+            background: rgba(255, 255, 255, 0.14);
+
+            border: 1px solid rgba(255, 255, 255, 0.45);
+
+            border-radius: 50px;
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.12);
+
+            transition:
+                background 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+        .search-icon {
+              width: 45px;
+              height: 45px;
+              background: rgb(255, 255, 255);
+              border: 6px solid #ffffff;
+              border-radius: 50px;
+              /* margin-left: 15px; */
+              -right: 5px;
+
+              object-fit: contain;
+
+              flex-shrink: 0;
+        }
+
+        .nav-search:focus-within {
+            background: rgba(255, 255, 255, 0.20);
+
+            border-color: #ffffff;
+
+            box-shadow:
+                0 0 0 3px rgba(255, 255, 255, 0.10),
+                0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+
+        /* =========================================================
+           SEARCH INPUT
+        ========================================================= */
+
+        .nav-search input {
+            flex: 1;
+
+            width: 100%;
+            height: 100%;
+
+            padding: 0 18px;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            color: #ffffff;
+
+            font-family: "DM Sans", sans-serif;
+
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-search input::placeholder {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .nav-search input::-webkit-search-cancel-button {
+            filter: brightness(0) invert(1);
+        }
+
+
+        /* =========================================================
+           SEARCH BUTTON
+        ========================================================= */
+
+        .nav-search button {
+    width: 52px;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.2s ease;
+}
+
+.nav-search button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-search button svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+}
+
+
+        /* =========================================================
+           RIGHT NAV SPACE
+        ========================================================= */
+
+        .nav-right {
+            width: 100%;
+            height: 100%;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: calc(100vh - 70px);
+
+            background: var(--blue);
+
+            padding: 55px 48px 80px;
+
+            position: relative;
+        }
+
+        .hero-inner {
+            width: 100%;
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            display: flex;
+            align-items: flex-start;
+
+            gap: 45px;
+
+            position: relative;
+        }
+
+
+        /* =========================================================
+           PROFILE AREA
+        ========================================================= */
+
+        .profile-wrapper {
+            position: absolute;
+
+            top: 55px;
+            left: 235px;
+
+            width: 600px;
+            height: 600px;
+
+            display: flex;
+            justify-content: center;
+
+            pointer-events: none;
+
+            z-index: 20;
+        }
+
+        .profile-image {
+            position: absolute;
+
+            top: 0;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 200px;
+            height: 200px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            border: 18px solid #ffffff;
+
+            background: #e2d9d0;
+
+            box-shadow:
+                0 12px 28px rgba(0, 0, 0, 0.18);
+
+            z-index: 20;
+
+            pointer-events: auto;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        /* =========================================================
+           PROFILE HOVER LINKS
+        ========================================================= */
+
+        .hover-links {
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            border-radius: 50%;
+
+            background: rgba(20, 20, 30, 0.65);
+
+            backdrop-filter: blur(4px);
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            padding: 12px;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s ease;
+
+            z-index: 30;
+        }
+
+        .profile-image:hover .hover-links {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        /* =========================================================
+           PROFILE BUTTONS
+        ========================================================= */
+
+        .link-btn {
+            background: rgba(255, 255, 255, 0.96);
+
+            border: 1px solid rgba(255, 255, 255, 0.5);
+
+            border-radius: 40px;
+
+            padding: 7px 13px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            color: #1e1e2a;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 6px 12px rgba(0, 0, 0, 0.12);
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .link-btn:hover {
+            background: #ffffff;
+
+            transform: scale(1.07);
+
+            box-shadow:
+                0 10px 18px rgba(0, 0, 0, 0.18);
+        }
+
+        .link-btn i {
+            font-style: normal;
+        }
+
+        .photos-btn {
+            color: #2a6f97;
+        }
+
+        .bio-btn {
+            color: #2e6b5e;
+        }
+
+
+        /* =========================================================
+           BIO FORM
+        ========================================================= */
+
+        .bio-form-card {
+            position: absolute;
+
+            top: 230px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 270px;
+
+            padding: 20px;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+
+            border-radius: 24px;
+
+            box-shadow:
+                0 20px 35px rgba(0, 0, 0, 0.22);
+
+            z-index: 100;
+
+            display: none;
+
+            text-align: center;
+
+            color: #1f2a36;
+        }
+
+        .bio-form-card.show {
+            display: block;
+        }
+
+        .bio-form-card h4 {
+            font-family: "Inter", sans-serif;
+
+            font-size: 16px;
+
+            margin-bottom: 14px;
+
+            font-weight: 600;
+        }
+
+        .bio-input {
+            width: 100%;
+
+            padding: 10px 14px;
+
+            border: 1.5px solid #e2d9d0;
+
+            border-radius: 50px;
+
+            font-size: 13px;
+
+            outline: none;
+
+            font-family: "Inter", sans-serif;
+
+            margin-bottom: 12px;
+
+            background: #ffffff;
+        }
+
+        .bio-input:focus {
+            border-color: #157ef7;
+        }
+
+        .save-bio-btn {
+            width: 100%;
+
+            padding: 9px 20px;
+
+            border: none;
+
+            border-radius: 40px;
+
+            background: #1e2a36;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: background 0.2s ease;
+        }
+
+        .save-bio-btn:hover {
+            background: #157ef7;
+        }
+
+        .close-bio {
+            margin-top: 10px;
+
+            border: none;
+
+            background: none;
+
+            color: #5e5e6e;
+
+            font-size: 12px;
+
+            cursor: pointer;
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================================================
+           PHOTO RING
+        ========================================================= */
+
+        .photos-ring-container {
+            position: absolute;
+
+            top: 100px;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 400px;
+            height: 400px;
+
+            pointer-events: none;
+
+            z-index: 10;
+
+            display: none;
+        }
+
+        .photos-ring-container.visible {
+            display: block;
+        }
+
+        .ring-thumb {
+            position: absolute;
+
+            width: 68px;
+            height: 68px;
+
+            border-radius: 50%;
+
+            background: #ffffff;
+
+            border: 3px solid #ffffff;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 18px rgba(0, 0, 0, 0.20);
+
+            pointer-events: auto;
+
+            cursor: pointer;
+
+            transform: translate(-50%, -50%);
+
+            background-size: cover;
+            background-position: center;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .ring-thumb:hover {
+            transform:
+                translate(-50%, -50%)
+                scale(1.12);
+
+            box-shadow:
+                0 12px 24px rgba(0, 0, 0, 0.28);
+
+            z-index: 30;
+        }
+
+
+        /* =========================================================
+           LEFT CARDS
+        ========================================================= */
+
+        .left-cards {
+            width: 68%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+
+            padding-top: 10px;
+        }
+
+        .left-card {
+            width: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 17px;
+
+            padding: 22px 25px;
+
+            border-radius: 12px;
+
+            border: 1px solid transparent;
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .left-card:hover {
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+
+        /* =========================================================
+           CARD TITLE
+        ========================================================= */
+
+        .card-title {
+            width: fit-content;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-family: "Inter", sans-serif;
+
+            font-size: 27px;
+
+            font-weight: 500;
+
+            line-height: 1.2;
+
+            color: var(--text-light);
+
+            text-decoration: none;
+
+            transition:
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .card-title:hover {
+            color: var(--green);
+
+            transform: translateX(3px);
+        }
+
+
+        /* =========================================================
+           SHOPPING DROPDOWN
+        ========================================================= */
+
+        .shopping-dropdown {
+            position: relative;
+
+            width: fit-content;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-arrow {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+
+            margin-left: 4px;
+
+            transition:
+                transform 0.25s ease;
+        }
+
+        .shopping-dropdown:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+
+            top: calc(100% + 10px);
+            left: 0;
+
+            width: 285px;
+
+            padding: 8px;
+
+            background: #ffffff;
+
+            border: 1px solid #e6e6e6;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.20);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform:
+                translateY(-8px);
+
+            transition:
+                opacity 0.22s ease,
+                visibility 0.22s ease,
+                transform 0.22s ease;
+
+            z-index: 9999;
+        }
+
+        .shopping-dropdown:hover .dropdown-menu {
+            opacity: 1;
+
+            visibility: visible;
+
+            transform:
+                translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+
+            width: 100%;
+
+            padding: 11px 13px;
+
+            border-radius: 8px;
+
+            color: #222;
+
+            text-decoration: none;
+
+            font-family: "DM Sans", sans-serif;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease,
+                padding-left 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background: #f0fff4;
+
+            color: #2edf5c;
+
+            padding-left: 18px;
+        }
+
+
+        /* =========================================================
+           RIGHT PATH QUICK ACCESS
+        ========================================================= */
+
+        .hero-card {
+            width: 32%;
+
+            padding: 25px 10px 25px 25px;
+
+            position: sticky;
+
+            top: 100px;
+
+            align-self: flex-start;
+        }
+
+        .hero-card-title {
+            font-family: "Inter", sans-serif;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.10em;
+
+            text-transform: uppercase;
+
+            color: #ffffff;
+
+            margin-bottom: 24px;
+        }
+
+        .card-item {
+            display: flex;
+
+            align-items: center;
+
+            width: fit-content;
+
+            margin-bottom: 17px;
+
+            font-family: "Inter", sans-serif;
+
+            font-size: 17px;
+
+            font-weight: 500;
+
+            color: #ffffff;
+
+            cursor: pointer;
+
+            transition:
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .card-item:hover {
+            color: var(--green);
+
+            transform: translateX(4px);
+        }
+
+        .card-item:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .nav-search {
+                width: 350px;
+            }
+
+            .profile-wrapper {
+                left: 170px;
+            }
+
+            .left-cards {
+                width: 65%;
+            }
+
+            .hero-card {
+                width: 35%;
+            }
+        }
+
+
+        /* =========================================================
+           MOBILE / TABLET
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            nav {
+                padding: 0 22px;
+
+                grid-template-columns: auto 1fr;
+
+                gap: 20px;
+            }
+
+            .nav-search {
+                width: 100%;
+                max-width: 430px;
+
+                justify-self: end;
+            }
+
+            .nav-right {
+                display: none;
+            }
+
+            .hero {
+                padding: 40px 22px 70px;
+            }
+
+            .hero-inner {
+                flex-direction: column;
+
+                gap: 40px;
+            }
+
+            .left-cards {
+                width: 100%;
+            }
+
+            .hero-card {
+                position: static;
+
+                width: 100%;
+
+                padding: 20px 25px;
+            }
+
+            .profile-wrapper {
+                position: relative;
+
+                top: auto;
+                left: auto;
+
+                width: 100%;
+
+                height: 220px;
+
+                margin-bottom: 10px;
+
+                pointer-events: none;
+            }
+
+            .profile-image {
+                top: 0;
+            }
+        }
+
+
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            nav {
+                height: 62px;
+
+                padding: 0 15px;
+
+                gap: 12px;
+            }
+
+            .nav-logo-icon {
+                width: 62px;
+                height: 62px;
+
+                border-width: 7px;
+
+                margin-top: 35px;
+            }
+
+            .nav-search {
+                height: 38px;
+
+                width: 100%;
+            }
+
+            .nav-search input {
+                padding: 0 13px;
+
+                font-size: 13px;
+            }
+
+            .nav-search button {
+                width: 42px;
+
+                font-size: 16px;
+            }
+
+            .hero {
+                padding: 30px 15px 60px;
+            }
+
+            .profile-wrapper {
+                height: 205px;
+            }
+
+            .profile-image {
+                width: 165px;
+                height: 165px;
+
+                border-width: 14px;
+            }
+
+            .card-title {
+                font-size: 23px;
+            }
+
+            .hero-card-title {
+                font-size: 16px;
+            }
+
+            .card-item {
+                font-size: 15px;
+            }
+
+            .dropdown-menu {
+                width: 255px;
+            }
+
+            .photos-ring-container {
+                width: 330px;
+                height: 330px;
+            }
+
+            .ring-thumb {
+                width: 55px;
+                height: 55px;
+            }
+        }
+
+
+        /* =========================================================
+           VERY SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 400px) {
+
+            nav {
+                padding: 0 10px;
+
+                gap: 8px;
+            }
+
+            .nav-logo-icon {
+                width: 57px;
+                height: 57px;
+            }
+
+            .nav-search {
+                height: 36px;
+            }
+
+            .nav-search input {
+                font-size: 12px;
+
+                padding: 0 10px;
+            }
+
+            .nav-search button {
+                width: 38px;
+            }
+
+            .card-title {
+                font-size: 21px;
+            }
+
+            .dropdown-menu {
+                width: 230px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         NAVIGATION
+    ========================================================== -->
+
+    <nav>
+
+
+        <!-- =====================================================
+             LEFT LOGO
+        ====================================================== -->
+
+        <a href="#" class="nav-logo">
+
+            <img
+                class="nav-logo-icon"
+                src="classic-planet-earth-with-gradient-style 1.png"
+                alt="PlanetEarth Logo">
+
+        </a>
+
+
+        <!-- =====================================================
+             CENTER SEARCH
+        ====================================================== -->
+
+        <form class="nav-search" id="navSearch">
+
+    <img
+        src="classic-planet-earth-with-gradient-style 1.png"
+        alt="Search"
+        class="search-icon">
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search PlanetEarth..."
+        autocomplete="off">
+
+    <button 
+    type="submit" 
+    aria-label="Search">
+
+    <svg 
+        xmlns="http://www.w3.org/2000/svg"
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+
+    </svg>
+
+</button>
+
+</form>
+
+
+        <!-- =====================================================
+             RIGHT SPACE
+        ====================================================== -->
+
+        <div class="nav-right"></div>
+
+    </nav>
+
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
+
+    <section class="hero">
+
+
+        <!-- =====================================================
+             PROFILE
+        ====================================================== -->
+
+        <div class="profile-wrapper">
+
+
+            <div class="profile-image">
+
+
+                <img
+                    id="profileImg"
+                    src="https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&w=300"
+                    alt="Profile">
+
+
+                <!-- PROFILE HOVER MENU -->
+
+                <div class="hover-links">
+
+
+                    <button
+                        class="link-btn me-link"
+                        id="meRedirectBtn"
+                        type="button">
+
+                         Me
+
+                    </button>
+
+
+                    <button
+                        class="link-btn"
+                        id="changePicBtn"
+                        type="button">
+
+                         Pic
+
+                    </button>
+
+
+                    <button
+                        class="link-btn bio-btn"
+                        id="bioFormBtn"
+                        type="button">
+
+                         Bio
+
+                    </button>
+
+
+                    <button
+                        class="link-btn photos-btn"
+                        id="photosToggleBtn"
+                        type="button">
+
+                         Photos
+
+                    </button>
+
+
+                </div>
+
+
+                <!-- PROFILE UPLOAD -->
+
+                <input
+                    type="file"
+                    id="profilePicUpload"
+                    accept="image/*"
+                    hidden>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BIO FORM
+            ================================================== -->
+
+            <div
+                class="bio-form-card"
+                id="bioFormCard">
+
+
+                <h4>
+                     Your Bio
+                </h4>
+
+
+                <input
+                    type="text"
+                    class="bio-input"
+                    id="bioInputField"
+                    placeholder="e.g. photographer • dreamer"
+                    maxlength="60">
+
+
+                <button
+                    class="save-bio-btn"
+                    id="saveBioBtn"
+                    type="button">
+
+                    Save Bio
+
+                </button>
+
+
+                <button
+                    class="close-bio"
+                    id="closeBioCard"
+                    type="button">
+
+                    Close
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PHOTO RING
+            ================================================== -->
+
+            <div
+                class="photos-ring-container"
+                id="photosRing">
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+
+        <div class="hero-inner">
+
+
+            <!-- =================================================
+                 LEFT SIDE
+            ================================================== -->
+
+            <div class="left-cards">
+
+
+                <div class="left-card">
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Planet Shopping
+
+                    </a>
+
+
+
+                    <!-- =================================================
+                         SHOPPING DROPDOWN
+                    ================================================== -->
+
+                    <div class="shopping-dropdown">
+
+
+                        <a
+                            href="shop.html"
+                            class="card-title dropdown-toggle">
+
+
+                            <span style="color:#2edf5c;">
+                                $
+                            </span>
+
+
+                            @Shopping Outlet
+
+
+                            <span class="dropdown-arrow">
+                                ⌄
+                            </span>
+
+
+                        </a>
+
+
+
+                        <div class="dropdown-menu">
+
+
+                            <a
+                                href="#"
+                                class="dropdown-item">
+
+                                Recent Purchased Item
+
+                            </a>
+
+
+                            <a
+                                href="#"
+                                class="dropdown-item">
+
+                                Recent Returned Item
+
+                            </a>
+
+
+                            <a
+                                href="#"
+                                class="dropdown-item">
+
+                                Recent Saved Item
+
+                            </a>
+
+
+                            <a
+                                href="#"
+                                class="dropdown-item">
+
+                                Shopping Partner
+
+                            </a>
+
+
+                            <a
+                                href="#"
+                                class="dropdown-item">
+
+                                Share Bought Items Identical
+
+                            </a>
+
+
+                            <a
+                                href="#"
+                                class="dropdown-item">
+
+                                Both Addresses
+
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         OTHER LINKS
+                    ================================================== -->
+
+                    <a
+                        href="https://harrywalker199413-dotcom.github.io/planet-earth/time"
+                        class="card-title">
+
+                        Time
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Investing
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Banking
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Viewers
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Hits
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Globe
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Account
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Contact
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        Coming
+
+                    </a>
+
+
+                    <a
+                        href="#"
+                        class="card-title">
+
+                        About
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT SIDE
+            ================================================== -->
+
+            <aside class="hero-card">
+
+
+                <div class="hero-card-title">
+
+                    Path Quick Access
+
+                </div>
+
+
+                <div class="card-item">
+                    Leads
+                </div>
+
+
+                <div class="card-item">
+                    Trends
+                </div>
+
+
+                <div class="card-item">
+                    Unisex
+                </div>
+
+
+                <div class="card-item">
+                    News
+                </div>
+
+
+                <div class="card-item">
+                    Young Winners
+                </div>
+
+
+                <div class="card-item">
+                    Up Coming Fame
+                </div>
+
+
+                <div class="card-item">
+                    Inventions Plus
+                </div>
+
+
+                <div class="card-item">
+                    How To Invest
+                </div>
+
+
+                <div class="card-item">
+                    President
+                </div>
+
+
+                <div class="card-item">
+                    Politics ?
+                </div>
+
+
+                <div class="card-item">
+                    How To? Anything!
+                </div>
+
+
+            </aside>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        (() => {
+
+            "use strict";
+
+
+            /* =====================================================
+               SEARCH
+            ===================================================== */
+
+            const navSearch =
+                document.getElementById("navSearch");
+
+            const searchInput =
+                document.getElementById("searchInput");
+
+
+            navSearch.addEventListener(
+                "submit",
+                function (event) {
+
+                    event.preventDefault();
+
+
+                    const searchValue =
+                        searchInput.value.trim();
+
+
+                    if (!searchValue) {
+
+                        searchInput.focus();
+
+                        return;
+
+                    }
+
+
+                    alert(
+                        "Searching for: " +
+                        searchValue
+                    );
+
+                }
+            );
+
+
+
+            /* =====================================================
+               ELEMENTS
+            ===================================================== */
+
+            const profileImg =
+                document.getElementById("profileImg");
+
+            const profilePicUpload =
+                document.getElementById("profilePicUpload");
+
+            const changePicBtn =
+                document.getElementById("changePicBtn");
+
+            const meRedirectBtn =
+                document.getElementById("meRedirectBtn");
+
+            const bioFormBtn =
+                document.getElementById("bioFormBtn");
+
+            const bioFormCard =
+                document.getElementById("bioFormCard");
+
+            const closeBioCard =
+                document.getElementById("closeBioCard");
+
+            const saveBioBtn =
+                document.getElementById("saveBioBtn");
+
+            const bioInputField =
+                document.getElementById("bioInputField");
+
+            const photosToggleBtn =
+                document.getElementById("photosToggleBtn");
+
+            const photosRing =
+                document.getElementById("photosRing");
+
+            const profileWrapper =
+                document.querySelector(".profile-wrapper");
+
+
+
+            /* =====================================================
+               SAMPLE PHOTOS
+            ===================================================== */
+
+            const sampleImages = [
+
+                "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=200",
+
+                "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=200",
+
+                "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=200",
+
+                "https://images.pexels.com/photos/937481/pexels-photo-937481.jpeg?auto=compress&cs=tinysrgb&w=200",
+
+                "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=200",
+
+                "https://images.pexels.com/photos/3220360/pexels-photo-3220360.jpeg?auto=compress&cs=tinysrgb&w=200",
+
+                "https://images.pexels.com/photos/1484803/pexels-photo-1484803.jpeg?auto=compress&cs=tinysrgb&w=200",
+
+                "https://images.pexels.com/photos/189349/pexels-photo-189349.jpeg?auto=compress&cs=tinysrgb&w=200"
+
+            ];
+
+
+
+            /* =====================================================
+               BUILD PHOTO RING
+            ===================================================== */
+
+            function buildPhotoRing() {
+
+                photosRing.innerHTML = "";
+
+
+                const count =
+                    sampleImages.length;
+
+
+                const containerSize = 400;
+
+
+                const center =
+                    containerSize / 2;
+
+
+                const radius = 150;
+
+
+                sampleImages.forEach(
+                    (image, index) => {
+
+
+                        const angle =
+                            (index / count) *
+                            Math.PI *
+                            2;
+
+
+                        const x =
+                            center +
+                            radius *
+                            Math.cos(angle);
+
+
+                        const y =
+                            center +
+                            radius *
+                            Math.sin(angle);
+
+
+                        const thumb =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        thumb.className =
+                            "ring-thumb";
+
+
+                        thumb.style.left =
+                            x + "px";
+
+
+                        thumb.style.top =
+                            y + "px";
+
+
+                        thumb.style.backgroundImage =
+                            `url("${image}")`;
+
+
+                        thumb.addEventListener(
+                            "click",
+                            (event) => {
+
+
+                                event.stopPropagation();
+
+
+                                profileImg.src =
+                                    image;
+
+
+                                photosRing.classList.remove(
+                                    "visible"
+                                );
+
+
+                            }
+                        );
+
+
+                        photosRing.appendChild(
+                            thumb
+                        );
+
+
+                    }
+                );
+
+            }
+
+
+            buildPhotoRing();
+
+
+
+            /* =====================================================
+               ME BUTTON
+            ===================================================== */
+
+            meRedirectBtn.addEventListener(
+                "click",
+                (event) => {
+
+                    event.stopPropagation();
+
+
+                    alert(
+                        "Profile page is ready to connect."
+                    );
+
+                }
+            );
+
+
+
+            /* =====================================================
+               PROFILE PICTURE CHANGE
+            ===================================================== */
+
+            changePicBtn.addEventListener(
+                "click",
+                (event) => {
+
+                    event.stopPropagation();
+
+                    profilePicUpload.click();
+
+                }
+            );
+
+
+            profilePicUpload.addEventListener(
+                "change",
+                (event) => {
+
+
+                    const file =
+                        event.target.files[0];
+
+
+                    if (!file) {
+                        return;
+                    }
+
+
+                    if (
+                        !file.type.startsWith(
+                            "image/"
+                        )
+                    ) {
+
+
+                        alert(
+                            "Please select an image file."
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    const reader =
+                        new FileReader();
+
+
+                    reader.onload =
+                        (loadEvent) => {
+
+
+                            profileImg.src =
+                                loadEvent.target.result;
+
+                        };
+
+
+                    reader.readAsDataURL(file);
+
+
+                    profilePicUpload.value =
+                        "";
+
+                }
+            );
+
+
+
+            /* =====================================================
+               BIO
+            ===================================================== */
+
+            function openBio() {
+
+                bioFormCard.classList.add(
+                    "show"
+                );
+
+
+                bioInputField.focus();
+
+            }
+
+
+            function closeBio() {
+
+                bioFormCard.classList.remove(
+                    "show"
+                );
+
+            }
+
+
+            bioFormBtn.addEventListener(
+                "click",
+                (event) => {
+
+
+                    event.stopPropagation();
+
+
+                    if (
+                        bioFormCard.classList.contains(
+                            "show"
+                        )
+                    ) {
+
+                        closeBio();
+
+                    } else {
+
+                        openBio();
+
+                    }
+
+                }
+            );
+
+
+            closeBioCard.addEventListener(
+                "click",
+                (event) => {
+
+                    event.stopPropagation();
+
+                    closeBio();
+
+                }
+            );
+
+
+            saveBioBtn.addEventListener(
+                "click",
+                (event) => {
+
+
+                    event.stopPropagation();
+
+
+                    const bio =
+                        bioInputField.value.trim();
+
+
+                    if (!bio) {
+
+
+                        alert(
+                            "Please enter your bio."
+                        );
+
+
+                        bioInputField.focus();
+
+
+                        return;
+
+                    }
+
+
+                    localStorage.setItem(
+                        "planetEarthBio",
+                        bio
+                    );
+
+
+                    alert(
+                        "Bio saved successfully!"
+                    );
+
+
+                    closeBio();
+
+                }
+            );
+
+
+
+            /* =====================================================
+               LOAD SAVED BIO
+            ===================================================== */
+
+            const savedBio =
+                localStorage.getItem(
+                    "planetEarthBio"
+                );
+
+
+            if (savedBio) {
+
+                bioInputField.value =
+                    savedBio;
+
+            }
+
+
+
+            /* =====================================================
+               PHOTOS BUTTON
+            ===================================================== */
+
+            photosToggleBtn.addEventListener(
+                "click",
+                (event) => {
+
+
+                    event.stopPropagation();
+
+
+                    photosRing.classList.toggle(
+                        "visible"
+                    );
+
+
+                    if (
+                        photosRing.classList.contains(
+                            "visible"
+                        )
+                    ) {
+
+                        closeBio();
+
+                    }
+
+                }
+            );
+
+
+
+            /* =====================================================
+               ESC KEY
+            ===================================================== */
+
+            document.addEventListener(
+                "keydown",
+                (event) => {
+
+
+                    if (
+                        event.key === "Escape"
+                    ) {
+
+
+                        closeBio();
+
+
+                        photosRing.classList.remove(
+                            "visible"
+                        );
+
+
+                    }
+
+                }
+            );
+
+
+
+            /* =====================================================
+               OUTSIDE CLICK
+            ===================================================== */
+
+            document.addEventListener(
+                "click",
+                (event) => {
+
+
+                    if (
+                        !profileWrapper.contains(
+                            event.target
+                        )
+                    ) {
+
+
+                        photosRing.classList.remove(
+                            "visible"
+                        );
+
+
+                        closeBio();
+
+
+                    }
+
+                }
+            );
+
+
+
+            /* =====================================================
+               STOP PROFILE WRAPPER CLICKS
+            ===================================================== */
+
+            profileWrapper.addEventListener(
+                "click",
+                (event) => {
+
+                    event.stopPropagation();
+
+                }
+            );
+
+
+            console.log(
+                "PlanetEarth interactive profile loaded successfully."
+            );
+
+
+        })();
+
+    </script>
+
+
+</body>
+
+</html>
